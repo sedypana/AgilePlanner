@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile Planner</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div>
+            <h1>Agile Planner</h1>
+            <p>Личный планировщик задач</p>
+        </div>
+        <button id="addTaskBtn" class="add-btn">+ Новая задача</button>
+    </header>
+
+    <main class="container">
+        <section class="board">
+            <div class="column" data-status="backlog">
+                <h2>Бэклог <span id="backlogCount">0</span></h2>
+                <div class="task-list" id="backlog"></div>
+            </div>
+
+            <div class="column" data-status="todo">
+                <h2>К выполнению <span id="todoCount">0</span></h2>
+                <div class="task-list" id="todo"></div>
+            </div>
+
+            <div class="column" data-status="progress">
+                <h2>В работе <span id="progressCount">0</span></h2>
+                <div class="task-list" id="progress"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Готово <span id="doneCount">0</span></h2>
+                <div class="task-list" id="done"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="taskModal" class="modal hidden">
+        <form id="taskForm" class="modal-content">
+            <h2>Новая задача</h2>
+
+            <label for="taskTitle">Название задачи</label>
+            <input id="taskTitle" type="text" required>
+
+            <label for="taskDescription">Описание</label>
+            <textarea id="taskDescription"></textarea>
+
+            <label for="taskPriority">Приоритет</label>
+            <select id="taskPriority">
+                <option value="low">Низкий</option>
+                <option value="medium" selected>Средний</option>
+                <option value="high">Высокий</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelBtn">Отмена</button>
+                <button type="submit" class="add-btn">Сохранить</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
